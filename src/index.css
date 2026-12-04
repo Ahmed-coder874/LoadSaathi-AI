@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 62% 13%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 96%;
+    --muted-foreground: 215 19% 45%;
+    --accent: 220 91% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 28% 90%;
+    --input: 214 28% 88%;
+    --ring: 220 91% 56%;
+    --chart-1: 220 91% 56%;
+    --chart-3: 222 62% 22%;
+    --chart-2: 168 76% 40%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 262 74% 62%;
+    --radius: 0.85rem;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 222 55% 9%;
+    --sidebar-foreground: 213 27% 84%;
+    --sidebar-primary: 220 91% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 45% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 220 91% 56%;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 222 42% 11%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 220 30% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 30% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 220 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --border: 220 28% 20%;
+    --input: 220 28% 20%;
+    --ring: 220 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: #c7d8ff;
+    color: #0a1a33;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(15,32,63,0.04),0_12px_32px_-24px_rgba(11,26,51,0.35)];
+  }
+
+  .field-label {
+    @apply text-xs font-semibold uppercase tracking-[0.09em] text-muted-foreground;
+  }
+
+  .data-row {
+    @apply border-b border-border/70 last:border-0;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

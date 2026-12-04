@@ -1,0 +1,164 @@
+{
+  "name": "VehicleIssue",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "vehicleId": {
+      "type": "string"
+    },
+    "driverId": {
+      "type": "string"
+    },
+    "issueType": {
+      "type": "string",
+      "enum": [
+        "breakdown",
+        "tyre",
+        "engine",
+        "accident",
+        "maintenance",
+        "other"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "purple",
+        "red",
+        "blue",
+        "gray"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "red",
+        "red"
+      ],
+      "default": "medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "reported",
+        "in_repair",
+        "resolved"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "reported"
+    },
+    "reportedAt": {
+      "type": "string"
+    },
+    "followUpNotes": {
+      "type": "string"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "issueType"
+  ],
+  "rls": {
+    "read": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "auditor_readonly"
+              }
+            },
+            {
+              "data.driverId": "{{user.data.driverId}}"
+            }
+          ]
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "driver"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "data.orgRole": "org_admin"
+      }
+    }
+  }
+}

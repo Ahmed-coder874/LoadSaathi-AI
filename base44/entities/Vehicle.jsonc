@@ -1,0 +1,120 @@
+{
+  "name": "Vehicle",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "registrationNumber": {
+      "type": "string"
+    },
+    "vehicleType": {
+      "type": "string",
+      "enum": [
+        "Tempo",
+        "Pickup",
+        "Mini truck",
+        "Auto",
+        "Van",
+        "Truck"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "gray",
+        "pink"
+      ]
+    },
+    "model": {
+      "type": "string"
+    },
+    "capacity": {
+      "type": "string",
+      "description": "Capacity in kilograms or a short description"
+    },
+    "assignedDriverId": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "on_trip",
+        "maintenance",
+        "inactive"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "gray"
+      ],
+      "default": "available"
+    },
+    "currentLocation": {
+      "type": "string"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "registrationNumber"
+  ],
+  "rls": {
+    "read": {
+      "data.organizationId": "{{user.data.organizationId}}"
+    },
+    "create": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "data.orgRole": "org_admin"
+      }
+    }
+  }
+}

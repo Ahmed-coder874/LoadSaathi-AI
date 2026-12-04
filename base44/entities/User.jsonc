@@ -1,0 +1,58 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string",
+      "description": "Organisation the user belongs to. Assigned server-side only.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "orgRole": {
+      "type": "string",
+      "enum": [
+        "org_admin",
+        "manager",
+        "driver",
+        "auditor_readonly"
+      ],
+      "description": "Role inside the organisation. Assigned server-side only.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "driverId": {
+      "type": "string",
+      "description": "Driver record linked to this account. Assigned server-side only.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "preferredLanguage": {
+      "type": "string",
+      "enum": [
+        "en",
+        "hi",
+        "kn"
+      ],
+      "default": "en"
+    },
+    "demoMode": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

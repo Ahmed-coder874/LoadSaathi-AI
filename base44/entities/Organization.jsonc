@@ -1,0 +1,67 @@
+{
+  "name": "Organization",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Trading name of the logistics business"
+    },
+    "organizationCode": {
+      "type": "string",
+      "description": "Short code used on documents, e.g. LSBLR"
+    },
+    "address": {
+      "type": "string"
+    },
+    "contactNumber": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "active"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for the seeded demonstration organisation"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "id": "{{user.data.organizationId}}"
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$and": [
+        {
+          "id": "{{user.data.organizationId}}"
+        },
+        {
+          "user_condition": {
+            "data.orgRole": "org_admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

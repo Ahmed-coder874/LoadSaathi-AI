@@ -1,0 +1,156 @@
+{
+  "name": "Expense",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "driverId": {
+      "type": "string"
+    },
+    "vehicleId": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fuel",
+        "maintenance",
+        "toll",
+        "food",
+        "parking",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "yellow",
+        "pink",
+        "gray"
+      ]
+    },
+    "amountPaise": {
+      "type": "number",
+      "description": "Integer paise. \u20b92,500 is stored as 250000"
+    },
+    "description": {
+      "type": "string"
+    },
+    "expenseDate": {
+      "type": "string"
+    },
+    "reconciliationStatus": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reconciled",
+        "disputed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "reconciledBy": {
+      "type": "string"
+    },
+    "reconciledAt": {
+      "type": "string"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "category",
+    "amountPaise"
+  ],
+  "rls": {
+    "read": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "auditor_readonly"
+              }
+            },
+            {
+              "data.driverId": "{{user.data.driverId}}"
+            }
+          ]
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "driver"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "data.orgRole": "org_admin"
+      }
+    }
+  }
+}

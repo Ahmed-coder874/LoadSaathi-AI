@@ -1,0 +1,42 @@
+{
+  "name": "IdempotencyRecord",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "idempotencyKey": {
+      "type": "string"
+    },
+    "requestHash": {
+      "type": "string"
+    },
+    "result": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "idempotencyKey"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

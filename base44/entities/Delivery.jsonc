@@ -1,0 +1,105 @@
+{
+  "name": "Delivery",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "shipmentId": {
+      "type": "string",
+      "description": "Shipment record id"
+    },
+    "driverId": {
+      "type": "string"
+    },
+    "deliveryDate": {
+      "type": "string"
+    },
+    "recipientName": {
+      "type": "string"
+    },
+    "proofOfDelivery": {
+      "type": "string",
+      "description": "Note or reference captured at the door"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "delivered",
+        "failed",
+        "rescheduled"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow"
+      ],
+      "default": "delivered"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "shipmentId"
+  ],
+  "rls": {
+    "read": {
+      "data.organizationId": "{{user.data.organizationId}}"
+    },
+    "create": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "driver"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "data.orgRole": "org_admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "actorName": {
+      "type": "string"
+    },
+    "actorRole": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "description": "Machine action key, e.g. shipment.status_changed"
+    },
+    "entityType": {
+      "type": "string"
+    },
+    "entityId": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "assistant"
+      ],
+      "enumColors": [
+        "gray",
+        "purple"
+      ],
+      "default": "manual"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "auditor_readonly"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "create": {
+      "data.organizationId": "{{user.data.organizationId}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

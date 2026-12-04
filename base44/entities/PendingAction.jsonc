@@ -1,0 +1,86 @@
+{
+  "name": "PendingAction",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "actorId": {
+      "type": "string"
+    },
+    "actionType": {
+      "type": "string",
+      "enum": [
+        "shipment_status",
+        "create_expense",
+        "create_cash_collection",
+        "report_issue",
+        "assign_driver"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "gray"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain language read-back shown for confirmation"
+    },
+    "exactPayload": {
+      "type": "object",
+      "description": "Frozen payload executed verbatim after confirmation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "cancelled",
+        "expired",
+        "failed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "gray",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "expiresAt": {
+      "type": "string"
+    },
+    "confirmedAt": {
+      "type": "string"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "actionType",
+    "exactPayload"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "name": "Shipment",
+  "type": "object",
+  "properties": {
+    "organizationId": {
+      "type": "string"
+    },
+    "shipmentId": {
+      "type": "string",
+      "description": "Human readable consignment number, e.g. LS1045"
+    },
+    "customerName": {
+      "type": "string"
+    },
+    "customerType": {
+      "type": "string",
+      "enum": [
+        "shop_owner",
+        "individual",
+        "wholesaler",
+        "online_seller"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "pink"
+      ],
+      "default": "shop_owner"
+    },
+    "consignmentType": {
+      "type": "string",
+      "enum": [
+        "parcel",
+        "groceries",
+        "shop_stock",
+        "furniture"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow"
+      ],
+      "default": "parcel"
+    },
+    "pickupAddress": {
+      "type": "string"
+    },
+    "deliveryAddress": {
+      "type": "string"
+    },
+    "assignedDriverId": {
+      "type": "string"
+    },
+    "assignedVehicleId": {
+      "type": "string"
+    },
+    "scheduledDate": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "assigned",
+        "picked_up",
+        "in_transit",
+        "delivered",
+        "failed",
+        "cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "purple",
+        "blue",
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "created"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "express",
+        "urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "red"
+      ],
+      "default": "standard"
+    },
+    "deliveryNotes": {
+      "type": "string"
+    },
+    "deliveredAt": {
+      "type": "string"
+    },
+    "isDemo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "organizationId",
+    "shipmentId",
+    "customerName"
+  ],
+  "rls": {
+    "read": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "auditor_readonly"
+              }
+            },
+            {
+              "data.assignedDriverId": "{{user.data.driverId}}"
+            }
+          ]
+        }
+      ]
+    },
+    "create": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "update": {
+      "$and": [
+        {
+          "data.organizationId": "{{user.data.organizationId}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.orgRole": "org_admin"
+              }
+            },
+            {
+              "user_condition": {
+                "data.orgRole": "manager"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "data.orgRole": "org_admin"
+      }
+    }
+  }
+}
